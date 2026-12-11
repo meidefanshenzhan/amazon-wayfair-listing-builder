@@ -16,37 +16,6 @@
     "material": "DATA_MISSING",
     "included_components": "DATA_MISSING"
   },
-  "keyword_placement": [
-    {
-      "keyword": "example product",
-      "relevance": "high",
-      "traffic_tier": "level_1",
-      "intent": "purchase",
-      "root_precision": "precise",
-      "semantic_role": "core product entity",
-      "competitor_organic_evidence": "supported upstream",
-      "product_applicability": "supported",
-      "evidence_state": "supported",
-      "status": "use",
-      "placement": ["title"],
-      "coverage_state": "exact",
-      "rationale": "Primary researched product term and accurate for the focal SKU."
-    }
-  ],
-  "question_library": [
-    {
-      "priority": "P1",
-      "question": "How large is it?",
-      "frequency": 12,
-      "source": "shopping-intent question dataset",
-      "purchase_stage": "evaluation",
-      "answer_status": "evidence_pending",
-      "current_answer": "",
-      "best_placement": ["bullets", "a_plus_brief"],
-      "evidence_needed": "verified dimensions",
-      "publish_status": "hold"
-    }
-  ],
   "buyer_concern_coverage": [
     {
       "concern": "size and fit",
@@ -58,14 +27,124 @@
       "gap_action": "Add verified dimensions before making fit claims."
     }
   ],
-  "claims": [],
   "title": "Example product title",
   "item_highlights": "Example supported material or use-case highlight",
-  "bullets": ["Example 1", "Example 2", "Example 3", "Example 4", "Example 5"],
+  "bullets": [
+    "Example 1",
+    "Example 2",
+    "Example 3",
+    "Example 4",
+    "Example 5"
+  ],
   "description": "Example description.",
   "a_plus_brief": [],
   "search_terms": "example synonym",
   "qa": [],
-  "required_keywords": ["example product"],
-  "execution_changes": []
+  "required_keywords": [
+    "example product"
+  ],
+  "execution_changes": [],
+  "workflow_version": "3.0",
+  "serp_positioning_decision": "Example: lead with the primary product entity and the most decision-useful verified differentiator.",
+  "product_truth_ledger": [
+    {
+      "fact": "dimensions",
+      "value": "DATA_MISSING",
+      "source": "DATA_MISSING",
+      "evidence_class": "missing",
+      "variation_scope": "all"
+    }
+  ],
+  "keyword_decision_matrix": [
+    {
+      "keyword": "example product",
+      "relevance": "high",
+      "traffic_tier": "level_1",
+      "intent": "purchase",
+      "root_precision": "precise",
+      "semantic_role": "core product entity",
+      "competitor_organic_evidence": "supported upstream",
+      "product_applicability": "supported",
+      "evidence_state": "supported",
+      "coverage_state": "exact",
+      "rationale": "Primary researched product term and accurate for the focal SKU.",
+      "search_language_class": "search_demand",
+      "decision": "use",
+      "target_field": [
+        "title"
+      ]
+    }
+  ],
+  "buyer_concern_map": [
+    {
+      "priority": "P1",
+      "question": "How large is it?",
+      "frequency": 12,
+      "source": "shopping-intent question dataset",
+      "purchase_stage": "evaluation",
+      "answer_status": "evidence_pending",
+      "current_answer": "",
+      "best_placement": [
+        "bullets",
+        "a_plus_brief"
+      ],
+      "evidence_needed": "verified dimensions",
+      "publish_status": "hold"
+    }
+  ],
+  "claim_gate": [],
+  "media_plan": [],
+  "backend_attributes": [],
+  "consistency_ledger": [
+    {
+      "fact": "dimensions",
+      "canonical_value": "DATA_MISSING",
+      "fields_checked": [],
+      "status": "hold"
+    }
+  ],
+  "pre_upload_audit": [],
+  "post_launch_plan": [
+    "Verify variation/rendering",
+    "Observe indexing and buyer questions",
+    "Compare performance/VOC with original decisions"
+  ],
+  "keyword_placement": [
+    {
+      "keyword": "example product",
+      "relevance": "high",
+      "traffic_tier": "level_1",
+      "intent": "purchase",
+      "root_precision": "precise",
+      "semantic_role": "core product entity",
+      "competitor_organic_evidence": "supported upstream",
+      "product_applicability": "supported",
+      "evidence_state": "supported",
+      "coverage_state": "exact",
+      "rationale": "Primary researched product term and accurate for the focal SKU.",
+      "search_language_class": "search_demand",
+      "decision": "use",
+      "target_field": [
+        "title"
+      ]
+    }
+  ],
+  "question_library": [
+    {
+      "priority": "P1",
+      "question": "How large is it?",
+      "frequency": 12,
+      "source": "shopping-intent question dataset",
+      "purchase_stage": "evaluation",
+      "answer_status": "evidence_pending",
+      "current_answer": "",
+      "best_placement": [
+        "bullets",
+        "a_plus_brief"
+      ],
+      "evidence_needed": "verified dimensions",
+      "publish_status": "hold"
+    }
+  ],
+  "claims": []
 }

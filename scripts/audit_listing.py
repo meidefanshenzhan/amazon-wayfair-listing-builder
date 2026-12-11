@@ -200,15 +200,18 @@ def audit(data: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
     allowed_placement_statuses = {
         "use",
         "qualified_use",
+        "backend_only",
+        "semantic_only",
         "evidence_pending",
         "brand_isolate",
         "irrelevant",
+        "reject",
     }
     for index, item in enumerate(keyword_placement, start=1):
         if not isinstance(item, dict):
             issues.append(f"keyword_placement[{index}] is not an object.")
             continue
-        status = str(item.get("status", ""))
+        status = str(item.get("status", item.get("decision", "")))
         if status not in allowed_placement_statuses:
             issues.append(
                 f"keyword_placement[{index}] has invalid status `{status or 'missing'}`."
@@ -310,6 +313,36 @@ def audit(data: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
             issues.append(f"execution_changes[{index}] is missing a Listing field.")
         if not str(action.get("exact_action", "")).strip():
             issues.append(f"execution_changes[{index}] is missing an exact action.")
+
+    # v3: cross-asset consistency and backend evidence checks
+    consistency_ledger = data.get("consistency_ledger", [])
+    if consistency_ledger and not isinstance(consistency_ledger, list):
+        issues.append("consistency_ledger is not a list.")
+    for index, item in enumerate(consistency_ledger if isinstance(consistency_ledger, list) else [], start=1):
+        if not isinstance(item, dict):
+            issues.append(f"consistency_ledger[{index}] is not an object.")
+            continue
+        status = str(item.get("status", "")).casefold()
+        if status in {"conflict", "p0", "hold"}:
+            issues.append(
+                f"Consistency ledger has unresolved {status}: "
+                f"{item.get('fact', f'item[{index}]')}"
+            )
+
+    backend_attributes = data.get("backend_attributes", [])
+    if backend_attributes and not isinstance(backend_attributes, list):
+        issues.append("backend_attributes is not a list.")
+    for index, item in enumerate(backend_attributes if isinstance(backend_attributes, list) else [], start=1):
+        if not isinstance(item, dict):
+            issues.append(f"backend_attributes[{index}] is not an object.")
+            continue
+        value = str(item.get("recommended_value", "")).strip()
+        confidence = str(item.get("confidence", "")).casefold()
+        evidence = str(item.get("evidence", "")).strip()
+        if value and confidence in {"low", "guess", "assumption"} and not evidence:
+            issues.append(
+                f"backend_attributes[{index}] has a populated low-confidence value without evidence."
+            )
 
     title_chars = len(fields["title"])
     item_highlights_chars = len(fields["item_highlights"])

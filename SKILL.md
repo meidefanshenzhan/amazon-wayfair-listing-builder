@@ -1,83 +1,86 @@
 ---
 name: amazon-wayfair-listing-builder
-description: Use when building, rewriting, localizing, or auditing Amazon or Wayfair product listings from verified product facts, keywords, competitor findings, reviews, VOC, or shopping-assistant questions.
+description: Use when building, rewriting, localizing, or auditing Amazon or Wayfair product listings from verified product facts, keyword research, competitor findings, reviews/VOC, shopping-assistant questions, images, manuals, or upload templates. v3 adds Product Truth, keyword routing, claim gates, media/backend mapping, consistency audits and post-launch feedback.
 ---
 
-# Amazon and Wayfair Listing Builder
+# Amazon and Wayfair Listing Builder v3
 
-Build platform-native product content from evidence, not adjectives. Share the evidence model across marketplaces; never force one marketplace's fields or rules onto another.
+Build platform-native product content from evidence, not adjectives. v3 is an operational pipeline: **Research → Truth → Routing → Copy → A+/Media → Backend → Audit → Post-launch**.
 
 ## Choose the platform first
 
-Identify `platform`, marketplace, language, category, product type and variation structure before drafting.
+Identify `platform`, marketplace, language, category/product type and variation structure before drafting.
 
-- For Amazon, read [references/platform-amazon.md](references/platform-amazon.md).
-- For Wayfair, read [references/platform-wayfair.md](references/platform-wayfair.md).
-- If the target platform is unclear, establish it before producing customer-facing fields.
+- Amazon: read [references/platform-amazon.md](references/platform-amazon.md).
+- Wayfair: read [references/platform-wayfair.md](references/platform-wayfair.md).
+- Always read [references/workflow.md](references/workflow.md).
+- Read [references/compliance-and-quality.md](references/compliance-and-quality.md) before final delivery.
+- Read [references/data-and-tools.md](references/data-and-tools.md) when raw files/IDs/pages must fill minimum inputs.
 
-Read only the selected platform reference. Always use [references/workflow.md](references/workflow.md) for shared schemas and [references/compliance-and-quality.md](references/compliance-and-quality.md) before final delivery.
+Do not force one marketplace's fields or rules onto another.
 
-## Keep the boundary narrow
+## Non-negotiable v3 rules
 
-- Consume upstream keyword, traffic, review, VOC, competitor and product-evidence outputs when available.
-- Do not turn a Listing build into deep traffic, advertising, market-sizing or review-frequency analysis.
-- When upstream analysis is absent, normalize only what is needed to draft truthfully.
-- Mark unknown facts `DATA_MISSING`; mark plausible but unverified judgments `ASSUMPTION`.
-- Preserve commercially useful unsupported terms as `evidence_pending`; do not convert them into customer-facing claims.
-- Competitor listings and reviews may identify buyer questions and category conventions, but cannot prove the focal product's material, dimensions, performance, safety, assembly experience or certification.
+1. **Do not draft before Product Truth.** Normalize canonical dimensions, weights, materials, structure/counts, components, capacity/load, safety, assembly, care, packaging and variation facts first.
+2. **Images are evidence for visible facts only.** They can verify visible structure/components/color; they cannot prove hidden material, exact dimensions, certifications or tested performance.
+3. **Search Demand and semantic product language are different.** A natural descriptive phrase may be useful without being a high-demand keyword. Label it correctly.
+4. **Shopping Intent becomes a Buyer Concern Map.** Cluster Alexa/Rufus/VOC/review questions; separate product-answerable concerns from price/returns/reviews/service questions.
+5. **Every meaningful claim passes a Claim Gate.** Evidence determines allowed wording and prohibited expansion.
+6. **Generate sequentially.** For Amazon default: Title → Item Highlight → Bullets → Description → Search Terms → QA → A+/ALT → image information architecture. Maintain a coverage ledger after each stage.
+7. **Backend attributes are part of the Listing system.** When an upload template is supplied, map attributes from Product Truth. Prefer blank over guessed values; never fill slots just because they exist.
+8. **Run numeric/structural consistency checks.** Dimensions, weights, capacity, load, shelf/compartment/drawer/bin counts, component quantities and package counts must agree across copy, images and backend.
+9. **Pre-upload and post-launch are separate stages.** Upload readiness is not the same as performance validation.
+10. **Never claim ranking, conversion or Alexa/Rufus preference from heuristic coverage.**
 
-Read [references/data-and-tools.md](references/data-and-tools.md) when raw product IDs, marketplace pages, exports or research tools must fill minimum inputs.
+## Keep evidence authority explicit
 
-## Choose the mode
+Use four layers:
+- Product Truth — highest authority for claims.
+- Search Demand — primary authority for keyword prioritization.
+- Shopping Intent — primary authority for buyer-concern coverage.
+- Supplemental Semantic Assets — reference only.
 
-- **Full build:** all shared deliverables plus the selected platform's customer-facing fields.
-- **Module build:** one field/module plus the minimum placement and evidence decisions supporting it.
-- **Audit and rewrite:** compare current and proposed content with exact field actions.
-- **Audit only:** identify issues and actions without silently rewriting.
-- **Localization:** rebuild for the target marketplace and language; do not translate mechanically.
+Lower-authority evidence never overrides higher-authority evidence. Competitor pages/reviews/questions identify language and concerns, not focal-product facts.
 
-## Establish the input contract
+Use `DATA_MISSING` for unknown facts and `ASSUMPTION` only internally. Keep both out of customer-facing copy.
 
-Collect or infer platform, marketplace, language, category, brand, product type, variations, verified facts, included components, dimensions, materials, use boundaries, care, assembly, warranty, certifications, target buyer, primary job, use cases, differentiation, current fields, keyword priorities, buyer questions and requested outputs. For Amazon, also identify the available Search Demand dataset, Shopping Intent/buyer-question dataset, and any Supplemental Semantic Assets; keep their authority levels separate.
+## Modes
 
-Use [assets/listing-brief.sample.json](assets/listing-brief.sample.json) when structured input helps. Never invent specifications, tests, certifications, market metrics, platform limits or buyer evidence.
+- **Full build:** run all applicable v3 stages and deliver the full package.
+- **Module build:** one field/module, but still honor Product Truth and Claim Gates.
+- **Audit and rewrite:** diagnose current content and provide exact replacements/actions.
+- **Audit only:** identify issues/actions without silently rewriting.
+- **Localization:** rebuild for target-market language and shopping behavior; do not translate mechanically.
+- **Backend/template audit:** inspect product/offer attributes, evidence and operational decisions without keyword-stuffing structured fields.
+- **Post-launch review:** compare live results with the original keyword/concern/claim decisions and propose evidence-based revisions.
 
-## Produce the shared deliverables
+## Input contract
 
-1. Input summary.
-2. Focal-product keyword placement and coverage table.
-3. Buyer-question / buyer-concern library and answer-coverage table.
-4. Claim-and-expression table.
-5. Platform-native Listing package.
-6. Field-level execution changes.
-7. Structured JSON.
-8. Audit report.
+Collect or infer platform, marketplace, language, category/product type, brand, focal SKU/ASIN, variations, verified product facts, manuals/images/inspection/packaging evidence, target buyer/job/use cases, current Listing, Search Demand data, Shopping Intent data, Supplemental Semantic Assets, requested outputs, and—when applicable—backend/upload template and fulfillment/offer decisions.
 
-The Listing package follows the selected platform reference. Amazon Search Terms/A+ are not Wayfair defaults; Wayfair structured attributes and supplier fields are not Amazon defaults.
+Use [assets/listing-brief.sample.json](assets/listing-brief.sample.json) for structured input. Never invent specifications, tests, certifications, platform limits, search metrics, buyer evidence or operational settings.
 
-## Apply evidence without discarding opportunity
+## Stop Gates
 
-- Use verified claims and carefully bounded observed claims.
-- For Amazon, prioritize the researched keyword library over plugin/AI-generated semantic roots. Use Alexa/Rufus-style questions to discover and prioritize buyer concerns the Listing should answer, not as a substitute search-volume source.
-- Optimize for clear, natural entity/attribute/use-case semantics and answerability; never promise Alexa/Rufus recommendation or treat keyword repetition as a recommendation mechanism.
-- Connect each `evidence_pending` opportunity to a proof task and affected field.
-- Treat missing proof as unknown, not as evidence of failure.
-- Keep internal statuses and hold instructions out of customer-facing copy.
-- Isolate competitor brands and marketplace-specific identifiers while retaining relevant generic language.
-- Use `P0` only when unsupported/high-risk copy remains, a required fact conflicts, a trademark/field-rule issue blocks publication, or the chosen category requires missing evidence.
-- Use `P1` when proof would unlock stronger content but a safe version can publish without it.
+A full build must stop or hold affected fields when:
+- focal SKU/variation is ambiguous;
+- canonical repeated facts conflict;
+- high-risk claims lack evidence;
+- a keyword/product type is non-applicable;
+- backend technical values require guessing;
+- cross-asset numeric/structural facts conflict;
+- live category/template rules are required but unverified.
+
+A safe partial build may continue around a held field if the blocker does not contaminate other outputs.
 
 ## Validate and deliver
 
-Save normalized JSON with a top-level `platform` value of `amazon` or `wayfair`, then run:
+Save normalized JSON with top-level `platform` = `amazon` or `wayfair`, then run:
 
 ```bash
 python scripts/audit_listing.py path/to/listing.json --report path/to/audit_report.md
 ```
 
-The script is a deterministic preflight, not marketplace approval or legal advice. Verify current platform/category rules in the seller or supplier portal when they affect the output. Require human review for factual accuracy, safety/compliance, trademarks, variations, required attributes and live field limits.
+The script is deterministic preflight, not marketplace approval or legal advice. Verify current marketplace/category rules in the seller/supplier portal when they affect publication. Require human review for factual accuracy, safety/compliance, trademarks, variations, required attributes, offer settings and live limits.
 
-For a full build, deliver eight files: `input_summary.md`, `keyword_placement.md`, `question_library.md`, `claim_expression.md`, `listing_package.md`, `execution_changes.md`, `listing_output.json`, and `audit_report.md`.
-
-End with executable-now actions, evidence/product decisions, true `P0` blockers and required human/platform verification. Do not claim readiness while a true `P0` remains.
-
+For v3 full builds, deliver the files listed in [references/workflow.md](references/workflow.md). End with executable-now actions, held evidence tasks, true `P0` blockers, human/platform verification, and a post-launch observation plan.
